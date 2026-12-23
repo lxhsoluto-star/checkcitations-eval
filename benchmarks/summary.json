@@ -1,0 +1,41 @@
+{
+  "project": "checkcitations",
+  "url": "https://checkcitations.com/",
+  "updated": "2026-12-23",
+  "dataSources": {
+    "doiRegistries": ["Crossref", "DataCite", "doi.org"],
+    "scholarlySearch": ["OpenAlex", "Crossref"],
+    "retractions": ["Crossref publisher notices", "Retraction Watch (daily mirror via Crossref, 68,871 DOI-indexed records as of 2026-12-22)"]
+  },
+  "verdictPolicy": {
+    "retractedNeverVerified": true,
+    "nonJournalNotFoundMapsTo": "unverifiable",
+    "upstreamFailureMapsTo": "review"
+  },
+  "benchmarks": [
+    {
+      "name": "multi-style-journal-articles",
+      "sets": 6,
+      "entries": 410,
+      "passed": 409,
+      "doisProvided": false,
+      "styles": ["APA", "MLA", "Chicago", "Harvard", "Vancouver", "IEEE"],
+      "perturbations": ["clean", "wrong-year", "wrong-author", "wrong-journal", "fabricated", "retracted", "expression-of-concern"]
+    },
+    {
+      "name": "retracted-without-doi",
+      "entries": 50,
+      "passed": 49,
+      "doisProvided": false
+    },
+    {
+      "name": "non-journal-holdout",
+      "sets": 2,
+      "entries": 116,
+      "passed": 113,
+      "realNonJournalItems": 96,
+      "realNonJournalMislabelledFake": 0,
+      "kinds": ["book", "thesis", "arxiv-preprint", "non-latin-article", "web", "report", "synthetic-book"]
+    }
+  ]
+}
